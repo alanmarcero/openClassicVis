@@ -2,7 +2,7 @@
 
 Spectrum analyzer and oscilloscope modeled on Winamp's classic 76 x 16 main-window visualizer as a VST3 plugin. Audio passes through untouched while the editor renders classic Winamp spectrum bars and oscilloscope traces.
 
-[Download latest release](https://github.com/alanmarcero/winamp-classic-visualizer-vst-releases/releases/latest) | [Install with OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager-releases/releases/latest) | [All plugins](https://alanmarcero.com/plugins)
+[Download latest release](https://github.com/alanmarcero/winamp-classic-visualizer-vst/releases/latest) | [Install with OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager-releases/releases/latest) | [All plugins](https://alanmarcero.com/plugins)
 
 ![Winamp Classic Visualizer spectrum analyzer view](docs/screenshots/preview.png)
 
@@ -22,6 +22,24 @@ Spectrum analyzer and oscilloscope modeled on Winamp's classic 76 x 16 main-wind
 Oscilloscope mode (Lines style):
 
 ![Winamp Classic Visualizer oscilloscope view](docs/screenshots/oscilloscope.png)
+
+## Installation
+
+Recommended: install and keep the plugin updated with [OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager-releases/releases/latest).
+
+Manual install on Windows x64:
+
+1. Download `WinampClassicVisualizer-VST3-Windows.zip` from the [latest release](https://github.com/alanmarcero/winamp-classic-visualizer-vst/releases/latest).
+2. Extract `Winamp Classic Visualizer.vst3` into `C:\Program Files\Common Files\VST3\`.
+3. Rescan VST3 plugins in your DAW.
+
+Standard VST3 folders if installing on other platforms:
+
+| Platform | Format | Default folder |
+| --- | --- | --- |
+| Windows | VST3 | `C:\Program Files\Common Files\VST3\` |
+| macOS | VST3 | `~/Library/Audio/Plug-Ins/VST3/` |
+| Linux | VST3 | `~/.vst3/` |
 
 ## Formats and platforms
 
