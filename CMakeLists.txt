@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(WinampClassicVisualizer VERSION 1.2.6 LANGUAGES C CXX)
+project(openClassicVis VERSION 1.3.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -26,9 +26,9 @@ if(WCV_BUILD_PLUGIN)
         GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(juce)
 
-    juce_add_plugin(WinampClassicVisualizer
+    juce_add_plugin(openClassicVis
         COMPANY_NAME "Alan Marcero"
-        PRODUCT_NAME "Winamp Classic Visualizer"
+        PRODUCT_NAME "openClassicVis"
         PLUGIN_MANUFACTURER_CODE Amrc
         PLUGIN_CODE Wcvz
         FORMATS VST3 Standalone
@@ -41,18 +41,18 @@ if(WCV_BUILD_PLUGIN)
         COPY_PLUGIN_AFTER_BUILD FALSE
         ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png")
 
-    target_sources(WinampClassicVisualizer PRIVATE
+    target_sources(openClassicVis PRIVATE
         Source/Plugin/Parameters.cpp
         Source/Plugin/PluginEditor.cpp
         Source/Plugin/PluginProcessor.cpp)
 
-    target_compile_definitions(WinampClassicVisualizer PUBLIC
+    target_compile_definitions(openClassicVis PUBLIC
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0
         JUCE_VST3_CAN_REPLACE_VST2=0
         JUCE_DISPLAY_SPLASH_SCREEN=0)
 
-    target_link_libraries(WinampClassicVisualizer
+    target_link_libraries(openClassicVis
         PRIVATE
             classic_vis_core
             juce::juce_audio_processors
@@ -64,15 +64,15 @@ if(WCV_BUILD_PLUGIN)
     if(APPLE)
         # The JUCE build steps leave the bundle signatures invalid. Sign each bundle again last.
         foreach(format IN ITEMS VST3 Standalone)
-            add_custom_command(TARGET WinampClassicVisualizer_${format} POST_BUILD
-                COMMAND codesign --force --deep --sign - "$<TARGET_BUNDLE_DIR:WinampClassicVisualizer_${format}>"
+            add_custom_command(TARGET openClassicVis_${format} POST_BUILD
+                COMMAND codesign --force --deep --sign - "$<TARGET_BUNDLE_DIR:openClassicVis_${format}>"
                 VERBATIM)
         endforeach()
     endif()
 
     add_executable(wcv_capture tools/capture.cpp)
     target_include_directories(wcv_capture PRIVATE Source/Plugin Source/Core)
-    target_link_libraries(wcv_capture PRIVATE WinampClassicVisualizer classic_vis_core juce::juce_audio_utils)
+    target_link_libraries(wcv_capture PRIVATE openClassicVis classic_vis_core juce::juce_audio_utils)
 endif()
 
 if(WCV_BUILD_TESTS)
@@ -98,7 +98,7 @@ if(WCV_BUILD_TESTS)
         add_executable(wcv_plugin_tests Tests/PluginTests.cpp)
         target_include_directories(wcv_plugin_tests PRIVATE Source/Plugin Source/Core)
         target_link_libraries(wcv_plugin_tests PRIVATE
-            WinampClassicVisualizer
+            openClassicVis
             classic_vis_core
             juce::juce_audio_processors
             juce::juce_audio_utils
