@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(openClassicVis VERSION 1.3.0 LANGUAGES C CXX)
+project(openClassicVis VERSION 1.3.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -31,7 +31,8 @@ if(WCV_BUILD_PLUGIN)
         PRODUCT_NAME "openClassicVis"
         PLUGIN_MANUFACTURER_CODE Amrc
         PLUGIN_CODE Wcvz
-        FORMATS VST3 Standalone
+        FORMATS VST3 AU Standalone
+        AU_MAIN_TYPE kAudioUnitType_Effect
         VST3_CATEGORIES Fx Analyzer
         IS_SYNTH FALSE
         NEEDS_MIDI_INPUT FALSE
